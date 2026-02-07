@@ -37,7 +37,7 @@ const links = [
     id: 1,
     title: "Web Dev Portfolio",
     description: "Full-stack development projects & skills",
-    url: "#",
+    key: "dev",
     icon: <Code size={24} />,
     color: "from-sky-500 to-blue-600",
     bgColor: "bg-gradient-to-br from-sky-500/10 to-blue-600/10",
@@ -47,7 +47,7 @@ const links = [
     id: 2,
     title: "VFX Portfolio",
     description: "Visual effects & motion graphics showcase",
-    url: "#",
+    key: "film",
     icon: <Film size={24} />,
     color: "from-red-500 to-rose-600",
     bgColor: "bg-gradient-to-br from-red-500/10 to-rose-600/10",
@@ -57,7 +57,7 @@ const links = [
     id: 3,
     title: "K2 Digital Media",
     description: "Sole proprietorship - Digital solutions",
-    url: "#",
+    url: "https://k2digitalmedia.ca/",
     icon: <Briefcase size={24} />,
     color: "from-blue-500 to-indigo-600",
     bgColor: "bg-gradient-to-br from-blue-500/10 to-indigo-600/10",
@@ -66,11 +66,11 @@ const links = [
 ];
 
 const socials = [
-  { id: "ig", title: "Instagram", url: "#", icon: <Instagram size={18} /> },
-  { id: "x", title: "X / Twitter", url: "#", icon: <Twitter size={18} /> },
-  { id: "li", title: "LinkedIn", url: "#", icon: <Linkedin size={18} /> },
-  { id: "gh", title: "GitHub", url: "#", icon: <Github size={18} /> },
-  { id: "mail", title: "Email", url: "you@example.com", icon: <Mail size={18} /> },
+  { id: "ig", title: "Instagram", url: "https://www.instagram.com/kkvasan_/", icon: <Instagram size={18} /> },
+  { id: "x", title: "X / Twitter", url: "https://x.com/_Keerthivasan_K", icon: <Twitter size={18} /> },
+  { id: "li", title: "LinkedIn", url: "https://www.linkedin.com/in/kkvasan/", icon: <Linkedin size={18} /> },
+  { id: "gh", title: "GitHub", url: "https://github.com/K-Keerthivasan", icon: <Github size={18} /> },
+  { id: "mail", title: "Email", url: "kkvasan99@outlook.com", icon: <Mail size={18} /> },
 ];
 
 const containerVariants: Variants = {
@@ -107,7 +107,10 @@ export default function LinkTreePage() {
   const [loading, setLoading] = useState(true);
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const [showEmail, setShowEmail] = useState(false);
+  const [baseDomain, setBaseDomain] = useState<"kkvasan.ca" | "kkvasan.com">("kkvasan.ca");
   const emailRef = useRef<HTMLDivElement | null>(null);
+  const getLinkUrl = (link: (typeof links)[number]) =>
+    "url" in link && link.url ? link.url : `https://${link.key}.${baseDomain}/`;
   const theme = (() => {
     switch (activeHover) {
       case 1:
@@ -152,6 +155,17 @@ export default function LinkTreePage() {
     setBinarySeed(Array.from({ length: 8 }).map(() => Math.round(Math.random())));
     const timer = setTimeout(() => setLoading(false), 1200);
     return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const hostname = window.location.hostname;
+    if (hostname.endsWith("kkvasan.com")) {
+      setBaseDomain("kkvasan.com");
+      return;
+    }
+    if (hostname.endsWith("kkvasan.ca")) {
+      setBaseDomain("kkvasan.ca");
+    }
   }, []);
 
   useEffect(() => {
@@ -454,7 +468,7 @@ export default function LinkTreePage() {
               </div>
               <div className="text-center sm:text-left">
                 <p className="text-[11px] uppercase tracking-[0.2em] text-cyan-300">
-                  Your Full Name
+                  Keerthi
                 </p>
                 <h2 className="text-xl sm:text-2xl font-bold mt-1.5 mb-1.5 bg-gradient-to-r from-cyan-300 via-purple-300 to-orange-300 bg-clip-text text-transparent">
                   Digital Creator • Developer • VFX Artist
@@ -502,6 +516,8 @@ export default function LinkTreePage() {
                   <Link
                     key={social.id}
                     href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-[11px] sm:text-xs text-cyan-100 transition hover:bg-cyan-500/20 hover:shadow-[0_0_25px_rgba(34,211,238,0.3)]"
                   >
                     {social.icon}
@@ -557,7 +573,9 @@ export default function LinkTreePage() {
 
                   <motion.div whileHover={{ x: 5 }} className="inline-flex items-center gap-2 font-medium">
                     <Link
-                      href={link.url}
+                      href={getLinkUrl(link)}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className={`text-transparent bg-gradient-to-r ${link.color} bg-clip-text flex items-center gap-2 text-sm`}
                     >
                       Enter Portal
@@ -595,7 +613,7 @@ export default function LinkTreePage() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-3">
               <Globe className="text-cyan-400" size={18} />
-              <span className="text-gray-400 font-mono text-xs">k2-digital-hub.net</span>
+              <span className="text-gray-400 font-mono text-xs">kkvasan.com • kkvasan.ca</span>
             </div>
 
             <div className="flex items-center gap-4">

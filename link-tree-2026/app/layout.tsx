@@ -13,8 +13,36 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "K2 Digital Hub | Link Tree",
-  description: "Tech portfolio hub for web development, VFX, and digital media",
+  metadataBase: new URL("https://kkvasan.ca"),
+  title: "Keerthi | Link Hub",
+  description: "Keerthi's link hub for web development, VFX, and digital media.",
+  icons: {
+    icon: "/MyLogo-Main.svg",
+    shortcut: "/MyLogo-Main.svg",
+    apple: "/MyLogo-Main.svg",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  alternates: {
+    canonical: "/",
+    languages: {
+      "en-US": "/",
+    },
+  },
+  openGraph: {
+    title: "Keerthi | Link Hub",
+    description: "Keerthi's link hub for web development, VFX, and digital media.",
+    url: "https://kkvasan.ca",
+    siteName: "Keerthi",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Keerthi | Link Hub",
+    description: "Keerthi's link hub for web development, VFX, and digital media.",
+  },
 };
 
 export default function RootLayout({
