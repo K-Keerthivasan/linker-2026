@@ -15,7 +15,7 @@ const jetBrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://kkvasan.ca"),
   title: "Keerthi | Link Hub",
-  description: "Keerthi's link hub for web development, VFX, and digital media.",
+  description: "Keerthi's link hub: web development and UI/UX, film and VFX, graphic design, and K2 Digital Media.",
   icons: {
     icon: "/MyLogo-Main.svg",
     shortcut: "/MyLogo-Main.svg",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Keerthi | Link Hub",
-    description: "Keerthi's link hub for web development, VFX, and digital media.",
+    description: "Keerthi's link hub: web development and UI/UX, film and VFX, graphic design, and K2 Digital Media.",
     url: "https://kkvasan.ca",
     siteName: "Keerthi",
     type: "website",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "Keerthi | Link Hub",
-    description: "Keerthi's link hub for web development, VFX, and digital media.",
+    description: "Keerthi's link hub: web development and UI/UX, film and VFX, graphic design, and K2 Digital Media.",
   },
 };
 
@@ -53,7 +53,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${spaceGrotesk.variable} ${jetBrainsMono.variable} overflow-y-auto overflow-x-hidden sm:overflow-hidden antialiased`}
+        className={`${spaceGrotesk.variable} ${jetBrainsMono.variable} overflow-y-auto overflow-x-hidden antialiased`}
       >
         {children}
       </body>

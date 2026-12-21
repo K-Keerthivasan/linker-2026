@@ -11,6 +11,8 @@ import {
   ExternalLink,
   Film,
   Github,
+  Link2,
+  Palette,
   Globe,
   Instagram,
   Linkedin,
@@ -35,8 +37,8 @@ type Particle = {
 const links = [
   {
     id: 1,
-    title: "Web Dev Portfolio",
-    description: "Full-stack development projects & skills",
+    title: "Developer Portfolio",
+    description: "Websites, UI/UX, automation and DevOps",
     key: "dev",
     icon: <Code size={24} />,
     color: "from-sky-500 to-blue-600",
@@ -45,8 +47,8 @@ const links = [
   },
   {
     id: 2,
-    title: "VFX Portfolio",
-    description: "Visual effects & motion graphics showcase",
+    title: "Film & Design Portfolio",
+    description: "Film, VFX, graphic design and social media work",
     key: "film",
     icon: <Film size={24} />,
     color: "from-red-500 to-rose-600",
@@ -56,12 +58,24 @@ const links = [
   {
     id: 3,
     title: "K2 Digital Media",
-    description: "Sole proprietorship - Digital solutions",
+    description: "Websites, branding and video for local businesses",
     url: "https://k2digitalmedia.ca/",
     icon: <Briefcase size={24} />,
     color: "from-blue-500 to-indigo-600",
     bgColor: "bg-gradient-to-br from-blue-500/10 to-indigo-600/10",
     glowClass: "hover:shadow-[0_0_28px_rgba(59,130,246,0.18)]",
+  },
+  {
+    id: 4,
+    title: "K2 Link Hub",
+    description: "Quotes, services and every K2 link in one place",
+    // LEARNING NOTE: a root-relative path stays on whichever domain the visitor
+    // used (kkvasan.ca or kkvasan.com), and opens in the same tab below.
+    url: "/k2",
+    icon: <Link2 size={24} />,
+    color: "from-amber-400 to-orange-500",
+    bgColor: "bg-gradient-to-br from-amber-400/10 to-orange-500/10",
+    glowClass: "hover:shadow-[0_0_28px_rgba(251,146,60,0.18)]",
   },
 ];
 
@@ -136,6 +150,14 @@ export default function LinkTreePage() {
           gradient: "from-blue-500/15 via-sky-500/10 to-indigo-500/15",
           particle: "bg-blue-400/35",
           line: "#93C5FD",
+        };
+      case 4:
+        return {
+          accent: "#FB923C",
+          glow: "rgba(251,146,60,0.24)",
+          gradient: "from-amber-500/15 via-orange-500/10 to-amber-600/15",
+          particle: "bg-amber-400/35",
+          line: "#FDBA74",
         };
       default:
         return {
@@ -250,7 +272,7 @@ export default function LinkTreePage() {
   }, [mounted, themeMode]);
 
   return (
-    <div className="min-h-screen sm:h-screen bg-gray-950 text-white overflow-hidden sm:overflow-hidden">
+    <div className="min-h-screen bg-gray-950 text-white overflow-x-hidden">
       <div
         className="cursor-ring"
         style={{
@@ -407,7 +429,7 @@ export default function LinkTreePage() {
         </svg>
       </div>
 
-      <main className="relative z-10 container mx-auto px-4 py-3 max-w-3xl min-h-screen sm:h-screen flex flex-col justify-center sm:justify-center">
+      <main className="relative z-10 container mx-auto px-4 py-3 max-w-3xl min-h-screen flex flex-col justify-center py-8">
         <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-black/40 backdrop-blur-xl px-4 py-4 shadow-[0_0_40px_rgba(15,23,42,0.6)]">
           <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.06),transparent_55%)]" />
         <motion.header
@@ -431,13 +453,13 @@ export default function LinkTreePage() {
             className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-500/30 mb-3"
           >
             <Cpu size={16} className="text-cyan-400" />
-            <span className="text-xs font-mono">Tech Portfolio Network</span>
+            <span className="text-xs font-mono">Creative + Tech Network</span>
             <Zap size={16} className="text-yellow-400" />
           </motion.div>
 
           <p className="text-gray-300 max-w-2xl mx-auto text-sm sm:text-base">
-            Explore my digital creations across web development, visual effects,
-            and digital media solutions.
+            Websites and UI/UX, film and VFX, graphic design and social media:
+            everything I make, and K2 Digital Media, the studio behind it.
             <span className="block mt-2 text-cyan-300 font-mono text-xs">
               {"// Tap any portal to enter"}
             </span>
@@ -448,7 +470,7 @@ export default function LinkTreePage() {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="mb-3 flex-1 flex flex-col min-h-0 overflow-hidden"
+          className="mb-3 flex flex-col"
         >
           <motion.div
             variants={itemVariants}
@@ -471,16 +493,25 @@ export default function LinkTreePage() {
                   Keerthi
                 </p>
                 <h2 className="text-xl sm:text-2xl font-bold mt-1.5 mb-1.5 bg-gradient-to-r from-cyan-300 via-purple-300 to-orange-300 bg-clip-text text-transparent">
-                  Digital Creator • Developer • VFX Artist
+                  Developer • Designer • Filmmaker
                 </h2>
                 <p className="text-gray-300 max-w-xl text-xs sm:text-sm">
-                  The one‑stop link tree to everything I build. Fast, futuristic, and
-                  mobile‑ready.
+                  Web developer, UI/UX and graphic designer, and filmmaker. For new
+                  projects, hire me through K2 Digital Media.
                 </p>
               </div>
             </div>
 
             <div className="relative z-10 mt-3 flex flex-wrap justify-center sm:justify-start gap-2 overflow-visible">
+              <Link
+                href="https://www.k2digitalmedia.ca/contact"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 px-3 py-1 text-[11px] sm:text-xs font-semibold text-black transition hover:shadow-[0_0_25px_rgba(251,146,60,0.45)]"
+              >
+                <Palette size={16} />
+                Hire via K2
+              </Link>
               {socials.map((social) =>
                 social.id === "mail" ? (
                   <div key={social.id} className="relative" ref={emailRef}>
@@ -535,7 +566,7 @@ export default function LinkTreePage() {
             </div>
           </motion.div>
 
-          <motion.div variants={containerVariants} className="flex flex-col gap-3 flex-1 min-h-0 overflow-hidden">
+          <motion.div variants={containerVariants} className="flex flex-col gap-3">
             {links.map((link) => (
               <motion.div
                 key={link.id}
@@ -574,8 +605,9 @@ export default function LinkTreePage() {
                   <motion.div whileHover={{ x: 5 }} className="inline-flex items-center gap-2 font-medium">
                     <Link
                       href={getLinkUrl(link)}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...(getLinkUrl(link).startsWith("/")
+                        ? {}
+                        : { target: "_blank", rel: "noopener noreferrer" })}
                       className={`text-transparent bg-gradient-to-r ${link.color} bg-clip-text flex items-center gap-2 text-sm`}
                     >
                       Enter Portal
