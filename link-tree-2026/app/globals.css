@@ -1,157 +1,28 @@
 @import "tailwindcss";
 
-:root {
-  --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 0, 0, 0;
-  --background-end-rgb: 10, 10, 20;
-}
+/*
+ * Base styles for kkvasan.ca. The hub's own look lives in app/hub.css and the
+ * K2 page's in app/k2/k2.css; this file only sets fonts and page defaults.
+ * (The old custom cursor, loader and particles are gone, so the real cursor is back.)
+ */
 
 @theme inline {
   --font-sans: var(--font-space-grotesk);
   --font-mono: var(--font-jetbrains-mono);
 }
 
+html {
+  background: #08090b;
+  color-scheme: dark;
+}
+
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  margin: 0;
+  color: #eef0f2;
+  background: #08090b;
   font-family: var(--font-space-grotesk), system-ui, sans-serif;
-  cursor: none;
 }
 
-*,
-*::before,
-*::after {
-  cursor: none !important;
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #00ffff, #7e22ce);
-  border-radius: 5px;
-}
-
-.glow-text {
-  text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0) translateX(0);
-  }
-  50% {
-    transform: translateY(-20px) translateX(10px);
-  }
-}
-
-.floating {
-  animation: float 6s ease-in-out infinite;
-}
-
-.cursor-dot,
-.cursor-ring {
-  pointer-events: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  transform: translate(-50%, -50%);
-  z-index: 60;
-  transition: opacity 0.2s ease;
-}
-
-.cursor-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(34, 211, 238, 0.9);
-  box-shadow: 0 0 12px rgba(34, 211, 238, 0.6);
-}
-
-.cursor-ring {
-  width: 32px;
-  height: 32px;
-  border-radius: 999px;
-  border: 1px solid rgba(34, 211, 238, 0.45);
-  box-shadow: 0 0 18px rgba(34, 211, 238, 0.3);
-}
-
-@media (pointer: coarse) {
-  body {
-    cursor: auto;
-  }
-  .cursor-dot,
-  .cursor-ring {
-    display: none;
-  }
-  *,
-  *::before,
-  *::after {
-    cursor: auto !important;
-  }
-}
-
-@keyframes yinspin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-.yin-loader {
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  background: conic-gradient(#0ea5e9 0 180deg, #0b0b12 180deg 360deg);
-  position: relative;
-  animation: yinspin 1.6s linear infinite;
-  box-shadow: 0 0 26px rgba(14, 165, 233, 0.3);
-}
-
-.yin-loader::before,
-.yin-loader::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  border-radius: 50%;
-}
-
-.yin-loader::before {
-  top: 12px;
-  width: 18px;
-  height: 18px;
-  background: #0b0b12;
-  border: 6px solid #0ea5e9;
-  box-shadow: 0 0 14px rgba(14, 165, 233, 0.5);
-}
-
-.yin-loader::after {
-  bottom: 12px;
-  width: 18px;
-  height: 18px;
-  background: #0ea5e9;
-  border: 6px solid #0b0b12;
-  box-shadow: 0 0 14px rgba(14, 165, 233, 0.5);
-}
-
-.animate-delay-500 {
-  animation-delay: 500ms;
-}
-
-.animate-delay-1000 {
-  animation-delay: 1000ms;
+::selection {
+  background: rgba(255, 70, 50, 0.35);
 }

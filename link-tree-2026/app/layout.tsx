@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Bebas_Neue, Instrument_Serif, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -12,9 +12,24 @@ const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+// Same display pair as the film site: Bebas Neue titles, one Instrument Serif
+// italic word for emphasis.
+const bebas = Bebas_Neue({
+  variable: "--font-bebas",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://kkvasan.ca"),
-  title: "Keerthi | Link Hub",
+  title: "Keerthivasan | Link Hub",
   description: "Keerthi's link hub: web development and UI/UX, film and VFX, graphic design, and K2 Digital Media.",
   icons: {
     icon: "/MyLogo-Main.svg",
@@ -32,7 +47,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Keerthi | Link Hub",
+    title: "Keerthivasan | Link Hub",
     description: "Keerthi's link hub: web development and UI/UX, film and VFX, graphic design, and K2 Digital Media.",
     url: "https://kkvasan.ca",
     siteName: "Keerthi",
@@ -40,7 +55,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Keerthi | Link Hub",
+    title: "Keerthivasan | Link Hub",
     description: "Keerthi's link hub: web development and UI/UX, film and VFX, graphic design, and K2 Digital Media.",
   },
 };
@@ -53,7 +68,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${spaceGrotesk.variable} ${jetBrainsMono.variable} overflow-y-auto overflow-x-hidden antialiased`}
+        className={`${spaceGrotesk.variable} ${jetBrainsMono.variable} ${bebas.variable} ${instrumentSerif.variable} overflow-x-hidden antialiased`}
       >
         {children}
       </body>
