@@ -54,9 +54,34 @@ const THEMES = [
   { key: "jkr", name: "JKR Studio", url: "https://jkr-studio-webpage.vercel.app/" },
 ];
 
+/** Structured data: who this page is about and where else they are. */
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Keerthivasan",
+  alternateName: "kkvasan",
+  url: "https://www.kkvasan.ca",
+  image: "https://www.kkvasan.ca/icon.png",
+  jobTitle: "Developer, designer and filmmaker",
+  worksFor: { "@type": "Organization", name: "K2 Digital Media", url: "https://www.k2digitalmedia.ca" },
+  address: { "@type": "PostalAddress", addressLocality: "London", addressRegion: "ON", addressCountry: "CA" },
+  sameAs: [
+    "https://dev.kkvasan.ca",
+    "https://film.kkvasan.ca",
+    "https://www.instagram.com/kkvasan_/",
+    "https://x.com/_Keerthivasan_K",
+    "https://www.linkedin.com/in/kkvasan/",
+    "https://github.com/K-Keerthivasan",
+  ],
+};
+
 export default function HubPage() {
   return (
     <div className="hub">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
+      />
       <header className="hub-top">
         <span className="hub-mark">
           <i aria-hidden="true" /> kkvasan.ca

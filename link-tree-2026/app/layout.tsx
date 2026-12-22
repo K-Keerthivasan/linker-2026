@@ -27,38 +27,41 @@ const instrumentSerif = Instrument_Serif({
   style: "italic",
 });
 
+const title = "Keerthivasan | Link Hub";
+const description =
+  "Keerthivasan's link hub: web development and UI/UX, film and VFX, graphic design and social media, and K2 Digital Media.";
+
+// Icons come from the file conventions in app/: favicon.ico, icon.png and
+// apple-icon.png (a PNG, because Apple and chat apps ignore SVG icons).
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kkvasan.ca"),
-  title: "Keerthivasan | Link Hub",
-  description: "Keerthi's link hub: web development and UI/UX, film and VFX, graphic design, and K2 Digital Media.",
-  icons: {
-    icon: "/MyLogo-Main.svg",
-    shortcut: "/MyLogo-Main.svg",
-    apple: "/MyLogo-Main.svg",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  alternates: {
-    canonical: "/",
-    languages: {
-      "en-US": "/",
-    },
-  },
+  metadataBase: new URL("https://www.kkvasan.ca"),
+  title,
+  description,
+  applicationName: "Keerthivasan",
+  authors: [{ name: "Keerthivasan", url: "https://www.kkvasan.ca" }],
+  creator: "Keerthivasan",
+  keywords: ["Keerthivasan", "kkvasan", "web developer", "UI/UX designer", "filmmaker", "VFX", "graphic design", "K2 Digital Media", "London Ontario"],
+  robots: { index: true, follow: true },
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Keerthivasan | Link Hub",
-    description: "Keerthi's link hub: web development and UI/UX, film and VFX, graphic design, and K2 Digital Media.",
-    url: "https://kkvasan.ca",
-    siteName: "Keerthi",
+    title,
+    description,
+    url: "/",
+    siteName: "Keerthivasan",
+    locale: "en_CA",
     type: "website",
+    images: [{ url: "/og/link-hub-og.png", width: 1200, height: 630, alt: "Keerthivasan: developer, designer, filmmaker. Links to the developer portfolio, the film and design portfolio and K2 Digital Media." }],
   },
   twitter: {
-    card: "summary",
-    title: "Keerthivasan | Link Hub",
-    description: "Keerthi's link hub: web development and UI/UX, film and VFX, graphic design, and K2 Digital Media.",
+    card: "summary_large_image",
+    title,
+    description,
+    creator: "@_Keerthivasan_K",
+    images: ["/og/link-hub-og.png"],
   },
 };
+
+export const viewport = { themeColor: "#0b0a09" };
 
 export default function RootLayout({
   children,
