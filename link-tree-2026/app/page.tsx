@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight, Github, Instagram, Linkedin, Mail, Play, Twitter } from "lucide-react";
 import PortalLink from "@/components/PortalLink";
 import "./hub.css";
@@ -13,8 +12,6 @@ import "./hub.css";
  * Bebas Neue titles.
  */
 
-const K2_SITE = "https://www.k2digitalmedia.ca";
-
 const socials = [
   { label: "Instagram", href: "https://www.instagram.com/kkvasan_/", Icon: Instagram },
   { label: "X", href: "https://x.com/_Keerthivasan_K", Icon: Twitter },
@@ -26,6 +23,7 @@ const socials = [
 const scenes = ["Home", "Work", "Design", "About"];
 
 const DEV = "https://dev.kkvasan.ca";
+const K2_LINKS = "https://www.k2digitalmedia.ca/links";
 
 /** My apps and builders; slugs match their pages on the dev portfolio. */
 const APPS = [
@@ -63,7 +61,7 @@ export default function HubPage() {
         <span className="hub-mark">
           <i aria-hidden="true" /> kkvasan.ca
         </span>
-        <a className="hub-status" href={`${K2_SITE}/contact`} target="_blank" rel="noopener noreferrer">
+        <a className="hub-status" href={K2_LINKS} target="_blank" rel="noopener noreferrer">
           <i aria-hidden="true" /> Open for work via K2
         </a>
       </header>
@@ -155,8 +153,9 @@ export default function HubPage() {
             </div>
           </PortalLink>
 
-          {/* K2 Digital Media, in K2's own brand */}
-          <div className="portal portal-k2">
+          {/* K2 Digital Media, in K2's own brand. It opens the K2 link hub,
+              on K2's own domain, which carries the studio site, contact and quote links. */}
+          <a className="portal portal-k2" href={K2_LINKS} target="_blank" rel="noopener noreferrer">
             <div className="pk-brand">
               <Image src="/k2-logo.png" alt="K2 Digital Media logo" width={56} height={56} />
               <div>
@@ -166,15 +165,11 @@ export default function HubPage() {
               </div>
             </div>
             <div className="pk-actions">
-              <a className="pk-primary" href={`${K2_SITE}/contact`} target="_blank" rel="noopener noreferrer">
-                Hire via K2 <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-              <a href={K2_SITE} target="_blank" rel="noopener noreferrer">
-                k2digitalmedia.ca
-              </a>
-              <Link href="/k2">K2 link hub</Link>
+              <span className="pk-primary">
+                Open the K2 link hub <ArrowUpRight size={15} aria-hidden="true" />
+              </span>
             </div>
-          </div>
+          </a>
         </section>
 
         {/* Apps and builders: each opens its write-up on the dev portfolio. */}
