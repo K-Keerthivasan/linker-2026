@@ -25,6 +25,37 @@ const socials = [
 
 const scenes = ["Home", "Work", "Design", "About"];
 
+const DEV = "https://dev.kkvasan.ca";
+
+/** My apps and builders; slugs match their pages on the dev portfolio. */
+const APPS = [
+  { slug: "reels-studio-ui", name: "Reels Studio", cmd: "reels-studio", line: "Reels and Shorts editor, 21 templates" },
+  { slug: "resume-forge", name: "Resume Forge", cmd: "resume-forge", line: "Local-first career workspace" },
+  { slug: "k2-press", name: "K2 Press", cmd: "k2-press", line: "Posts and carousels for K2 and JKR" },
+  { slug: "k2-cut", name: "K2 Cut", cmd: "k2cut", line: "Auto-tightens talking-head video" },
+  { slug: "hermes-interview-assistant", name: "Hermes", cmd: "hermes", line: "Local AI interview practice" },
+  { slug: "wp-builder", name: "WP Builder", cmd: "wpb setup", line: "WordPress sites from one command" },
+  { slug: "shopify-builder", name: "Shopify Builder", cmd: "spb dev", line: "One theme, an overlay per store" },
+  { slug: "jkr-discord-manager", name: "JKR Discord Manager", cmd: "jkr plan", line: "Discord server as configuration" },
+  { slug: "mediadock", name: "MediaDock", cmd: "mediadock", line: "Self-hosted media downloader" },
+];
+
+/** A slice of the theme gallery; the full 19 are on the dev portfolio. */
+const THEMES = [
+  { key: "k2", name: "K2 Digital Media", url: "https://www.k2digitalmedia.ca/" },
+  { key: "ecommerce", name: "K2 Supply", url: "https://ecommerce-website-template-lime.vercel.app/" },
+  { key: "saas", name: "K2 Orbit", url: "https://saa-s-landing-page-template-two.vercel.app/" },
+  { key: "booking", name: "Veloura Atelier", url: "https://booking-website-template-omega.vercel.app/" },
+  { key: "restaurant", name: "Casa Lucia", url: "https://restaurant-website-template-ivory.vercel.app/" },
+  { key: "realestate", name: "K2 Estate", url: "https://real-estate-website-template.vercel.app/" },
+  { key: "event", name: "Voltage Summit", url: "https://event-website-template.vercel.app/" },
+  { key: "lms", name: "K2 Learn", url: "https://lms-website-template.vercel.app/" },
+  { key: "healthcare", name: "Harbor Health", url: "https://healthcare-website-template.vercel.app/" },
+  { key: "skandhaus", name: "Skandhaus", url: "https://skandhauspowersolutions.vercel.app/" },
+  { key: "tower", name: "Tower Revisited", url: "https://tower-revisited.vercel.app/" },
+  { key: "jkr", name: "JKR Studio", url: "https://jkr-studio-webpage.vercel.app/" },
+];
+
 export default function HubPage() {
   return (
     <div className="hub">
@@ -144,6 +175,49 @@ export default function HubPage() {
               <Link href="/k2">K2 link hub</Link>
             </div>
           </div>
+        </section>
+
+        {/* Apps and builders: each opens its write-up on the dev portfolio. */}
+        <section className="hub-shelf" aria-labelledby="apps-title">
+          <div className="hub-shelf-head">
+            <p className="hub-shelf-kicker">~/apps</p>
+            <h2 id="apps-title">Apps &amp; builders</h2>
+            <a href={`${DEV}/projects`} target="_blank" rel="noopener noreferrer">
+              All projects <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </div>
+          <ul className="hub-apps">
+            {APPS.map((app) => (
+              <li key={app.slug}>
+                <a href={`${DEV}/projects/${app.slug}`} target="_blank" rel="noopener noreferrer">
+                  <span className="hub-app-cmd">$ {app.cmd}</span>
+                  <strong>{app.name}</strong>
+                  <span>{app.line}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Theme gallery: a strip of live sites, each opens the real site. */}
+        <section className="hub-shelf" aria-labelledby="themes-title">
+          <div className="hub-shelf-head">
+            <p className="hub-shelf-kicker">19 live sites</p>
+            <h2 id="themes-title">Theme gallery</h2>
+            <a href={`${DEV}/projects/theme-gallery`} target="_blank" rel="noopener noreferrer">
+              See all 19 <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </div>
+          <ul className="hub-themes">
+            {THEMES.map((theme) => (
+              <li key={theme.key}>
+                <a href={theme.url} target="_blank" rel="noopener noreferrer">
+                  <Image src={`/themes/${theme.key}.webp`} alt={`${theme.name} website`} width={480} height={300} />
+                  <span>{theme.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
 
